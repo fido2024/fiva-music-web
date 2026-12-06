@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* ───────────── Sistema de diseño FIVA 凸 MUSIC · Modo claro editorial ───────────── */
+@theme {
+  --color-bone: #faf9f6; /* Fondo principal */
+  --color-line: #e5e5e0; /* Bordes sutiles */
+  --color-ink: #141414; /* Texto principal */
+  --color-muted: #57534e; /* Texto secundario */
+  --color-forest: #1b4332; /* Acento único */
+  --color-forest-hover: #143326;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --spacing-18: 4.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bone font-sans text-ink;
+  }
+
+  .font-display {
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-forest) 15%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
